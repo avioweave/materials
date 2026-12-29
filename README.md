@@ -24,7 +24,7 @@ Plain JavaScript modules, no build step. [three.js](https://threejs.org/) is the
 time. Not published to npm: install from GitHub.
 
 ```sh
-npm install github:avioweave/materials#v0.1.0
+npm install github:avioweave/materials#v0.1.1
 ```
 
 ## Use
@@ -45,7 +45,7 @@ windows.awNight.value = 1;   // at dusk
 Group entry points pull in less: `@avioweave/materials/core`, `/surfaces`, `/emissive`, `/effects`, `/textures`,
 `/lighting`. The preset list for tools and catalogs: `@avioweave/materials/catalog.json`.
 
-## What's in v0.1.0
+## What's in v0.1.1
 
 **core**: GLSL chunks as strings (`aw`-prefixed, combine with `glsl(...)`, which adds dependencies once):
 `HASH_GLSL` (sine-free hashes), `NOISE_GLSL` (value noise 2D/3D, fbm), `COLOR_GLSL` (luma, saturation, sRGB, HSV),
@@ -65,7 +65,8 @@ brick; white and yellow pavement markings.
 `glowSprite` / `glowSpriteMaterial`, `glowPointsMaterial`, `lightPoolMaterial`, `instrumentBacklight` (markings glow,
 the face stays dark), `nightWindows` (lit windows in world space), `holidayLightsMaterial` (steady / twinkle / chase).
 
-**effects** (5 presets): `waterMaterial` (glossy water with drifting ripples), `glintMaterial` (sparkle), `snowCover`
+**effects** (5 presets): `waterMaterial` (glossy water with drifting ripples), `glintMaterial` (sparkle sprite), `surfaceGlints` (glint flecks
+pinned to a mesh, lit by a fixed world light: they turn with the surface and flash where the light's mirror point is), `snowCover`
 (slope-based, any lit material), `outlineMaterial` (inverted hull), `rimGlowMaterial` (fresnel shell).
 
 **textures**: `glowTexture(kind)` with the family's glow stop lists (soft, lamp, pinpoint, halo, pool, flake, shadow),
@@ -91,8 +92,11 @@ environments). Shared textures are cached; `disposeSharedTextures()` frees them.
 - `npm test`: every preset builds in node and builds the same twice (texture bytes included); every patch finds its
   anchors in three's ShaderLib; generated preset files are current; no globals; every GLSL `pow()` base clamped.
 - `node test/browser-demo.mjs <url>/docs/ test/out [--gpu]` (Playwright): every tile renders non-blank under day,
-  sunset and night, no shader compile errors, no console errors or warnings; screenshots of each lighting and six
+  sunset and night, no shader compile errors, no console errors or warnings; screenshots of each lighting and seven
   detail views. Passes on SwiftShader and on an NVIDIA GPU (Vulkan), with three r187 and r170.
+- `node test/browser-glints.mjs <url>/docs/ test/out [--gpu]`: orbits the camera and turns the object on the glint
+  demo; every fleck keeps its object-space anchor, turns exactly with the object, and the lit flecks are the ones a
+  fixed world sun predicts (not a camera-locked light); the material's own highlight moves on screen with the orbit.
 
 ## License
 

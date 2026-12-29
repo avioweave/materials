@@ -43,7 +43,7 @@ for (const light of ['day', 'sunset', 'night']) {
   await page.screenshot({ path: join(out, `catalog-${light}.png`), fullPage: true });
 }
 await page.evaluate(() => window.catalog.setLighting('day'));
-for (const id of ['chrome', 'brick', 'water', 'holiday-lights', 'night-windows', 'instrument-backlight']) {
+for (const id of ['chrome', 'glint', 'brick', 'water', 'holiday-lights', 'night-windows', 'instrument-backlight']) {
   await page.evaluate((i) => { window.catalog.select(i); window.catalog.drawAt(1.7); }, id);
   await page.locator('#detail').screenshot({ path: join(out, `detail-${id}.png`) });
 }

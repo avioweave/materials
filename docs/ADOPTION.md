@@ -2,7 +2,7 @@
 
 Which local material each repo can replace with an `@avioweave/materials` export, and what should change on screen.
 Adoption itself is a later task per repo (this release edits no other repo). Install with
-`npm install github:avioweave/materials#v0.1.0` (the package is not on npm), or vendor `src/` the way the device demos
+`npm install github:avioweave/materials#v0.1.1` (the package is not on npm), or vendor `src/` the way the device demos
 vendor the hangar. Every swap below should land with a before/after screenshot at the same camera, and the repo's own
 browser test.
 

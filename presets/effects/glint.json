@@ -13,12 +13,11 @@
     "glint",
     "sprite"
   ],
-  "description": "A four-point sparkle sprite for metal, water and snow.",
+  "description": "Sparkle for metal, water, ice and snow: a four-point glint sprite, or surfaceGlints() flecks pinned to a surface that flash toward a fixed light.",
   "sources": [
     "sim web/js/models/gold-toilet.js glintTexture"
   ],
   "demo": {
-    "shape": "sprite",
-    "animated": true
+    "shape": "glints"
   }
 }

@@ -4,6 +4,7 @@ import { patchMaterial } from '../core/patch.js';
 import { glsl, NOISE_GLSL } from '../core/glsl/chunks.js';
 import { createSurface } from '../surfaces/index.js';
 import { glintTexture } from '../textures/glow.js';
+import { mulberry32 } from '../core/random.js';
 
 /**
  * Water for rivers, ponds and lakes: a calm, glossy, dark blue-green surface (the sim's river / pond / steamboat
@@ -50,6 +51,59 @@ float awWaterH(vec2 p) {
  */
 export function glintMaterial({ color = 0xffffff, opacity = 1 } = {}) {
   return new THREE.SpriteMaterial({ map: glintTexture(), color, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, fog: false });
+}
+
+/**
+ * How bright a mirror-like fleck glints (0..1): its normal n, the direction TO the light l and the direction TO the
+ * eye v (unit [x, y, z] arrays or Vector3s, world space). Peaks when v lines up with l reflected about n, so with a
+ * fixed light the lit flecks move across a surface as it turns or the camera orbits, the way a real highlight does.
+ */
+export function glintStrength(n, l, v, sharpness = 160) {
+  const [nx, ny, nz] = n.isVector3 ? [n.x, n.y, n.z] : n, [lx, ly, lz] = l.isVector3 ? [l.x, l.y, l.z] : l, [vx, vy, vz] = v.isVector3 ? [v.x, v.y, v.z] : v;
+  const nl = nx * lx + ny * ly + nz * lz, nv = nx * vx + ny * vy + nz * vz;
+  if (nl <= 0 || nv <= 0) return 0;
+  const rv = (2 * nl * nx - lx) * vx + (2 * nl * ny - ly) * vy + (2 * nl * nz - lz) * vz;
+  return Math.pow(Math.min(1, Math.max(0, rv)), sharpness);
+}
+
+/**
+ * Glints pinned to a mesh's surface (metal flake, wet or icy sparkle): `count` small glint sprites sitting on seeded
+ * points of the geometry, added as children of the mesh so they move and turn with it (object space, never screen
+ * space). Each fleck gets a slightly tilted normal (`tilt` radians), so different flecks flash at different view
+ * angles. Call update(camera, lightDir) every frame with the world direction TO a fixed light (e.g. the sun):
+ * flecks swell when the eye lines up with that light's mirror direction and vanish otherwise.
+ * Returns { group, flecks: [{ sprite, position, normal }], update(camera, lightDir) -> lit count, dispose() }.
+ */
+export function surfaceGlints(mesh, { count = 300, seed = 7, size = 0.12, sharpness = 60, tilt = 0.18, lift = 0.004, material = null, color = 0xffffff, opacity = 1 } = {}) {
+  const pos = mesh.geometry.getAttribute('position'), nor = mesh.geometry.getAttribute('normal');
+  if (!pos || !nor) throw new Error('surfaceGlints needs a geometry with position and normal attributes');
+  const mat = material || glintMaterial({ color, opacity });
+  const group = new THREE.Group(); group.name = 'aw-surface-glints';
+  const rnd = mulberry32(seed), flecks = [];
+  for (let i = 0; i < count; i++) {
+    const k = Math.floor(rnd() * pos.count);
+    const normal = new THREE.Vector3().fromBufferAttribute(nor, k).normalize();
+    const position = new THREE.Vector3().fromBufferAttribute(pos, k).addScaledVector(normal, lift);
+    const jitter = new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(2 * tilt);
+    normal.add(jitter.sub(normal.clone().multiplyScalar(jitter.dot(normal)))).normalize();
+    const sprite = new THREE.Sprite(mat); sprite.position.copy(position); sprite.scale.setScalar(0); sprite.visible = false;
+    group.add(sprite); flecks.push({ sprite, position, normal });
+  }
+  mesh.add(group);
+  const P = new THREE.Vector3(), N = new THREE.Vector3(), V = new THREE.Vector3(), L = new THREE.Vector3(), E = new THREE.Vector3(), nm = new THREE.Matrix3();
+  function update(camera, lightDir) {
+    mesh.updateWorldMatrix(true, false); camera.updateWorldMatrix(true, false);
+    nm.getNormalMatrix(mesh.matrixWorld); camera.getWorldPosition(E); L.copy(lightDir).normalize();
+    let lit = 0;
+    for (const f of flecks) {
+      P.copy(f.position).applyMatrix4(mesh.matrixWorld); N.copy(f.normal).applyMatrix3(nm).normalize(); V.copy(E).sub(P).normalize();
+      const s = glintStrength(N, L, V, sharpness);
+      f.strength = s; f.sprite.visible = s > 0.02; f.sprite.scale.setScalar(size * Math.sqrt(s));
+      if (f.sprite.visible) lit++;
+    }
+    return lit;
+  }
+  return { group, flecks, sharpness, update, dispose() { mesh.remove(group); if (!material) mat.dispose(); } };
 }
 
 /**

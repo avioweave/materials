@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import {
   VERSION, PRESETS, GROUPS, createMaterial, createLighting, applyLighting, LIGHTING_PRESETS,
-  holidaySpiral, createSurface,
+  holidaySpiral, createSurface, surfaceGlints,
 } from '../src/index.js';
 
 const $ = (s) => document.querySelector(s);
@@ -56,8 +56,11 @@ function fitCamera(camera, object, { elevation = 0.35, azimuth = 0.6, margin = 1
 
 const floorMat = () => createSurface({ color: '#1b2438', roughness: 0.95 });
 
-/** Build the object that shows a preset: { object, animate(t), camera opts }. */
-function buildShape(preset, material) {
+/** World direction TO the sun of a lighting rig (fixed in the world, never tied to the camera). */
+const sunDirection = (L) => L.sun.position.clone().sub(L.sun.target.position).normalize();
+
+/** Build the object that shows a preset: { object, animate(t, camera), camera opts }. */
+function buildShape(preset, material, L) {
   const shape = preset.demo?.shape || 'sphere', g = new THREE.Group();
   const animate = [];
   const t = (fn) => animate.push(fn);
@@ -90,12 +93,17 @@ function buildShape(preset, material) {
     case 'sprite': {
       const s = new THREE.Sprite(material); s.scale.setScalar(preset.params.size || 1.5); g.add(s);
       const core = new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), createMaterial('lamp-warm')); g.add(core);
-      if (preset.id === 'glint') {
-        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 32), createMaterial('chrome'));
-        ball.position.set(0.25, -0.25, -0.6); g.add(ball); g.remove(core);
-        t((sec) => { material.opacity = 0.55 + 0.45 * Math.abs(Math.sin(sec * 2.2)); material.rotation = sec * 0.4; });
-      }
       return { object: g, animate, cam: { elevation: 0, azimuth: 0, margin: 1.3 } };
+    }
+    case 'glints': {
+      // flecks pinned to the ball (children of the mesh), lit by the fixed world sun: orbit and they move with the
+      // surface, and the ones that flash follow the sun's mirror point the way the real highlight does
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(0.8, 64, 40), createMaterial('paint-metallic', { color: '#a9b1bd' }));
+      g.add(ball);
+      const glints = surfaceGlints(ball, { material, count: 900, seed: 11, size: 0.3, sharpness: 30, tilt: 0.2 });
+      const sun = sunDirection(L);
+      t((sec, camera) => { if (camera) glints.update(camera, sun); });
+      return { object: g, animate, glints, ball, sun, cam: { elevation: 0.3, azimuth: 0.6, margin: 1.0 } };
     }
     case 'points': {
       const pos = [];
@@ -175,7 +183,7 @@ function makeStage(preset) {
   scene.background = new THREE.Color(LIGHTING_PRESETS[lighting].background).multiplyScalar(0.55);
   const material = createMaterial(preset.id);
   applyNight(material, preset);
-  const shape = buildShape(preset, material);
+  const shape = buildShape(preset, material, L);
   scene.add(shape.object);
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
   const target = fitCamera(camera, shape.object, shape.cam);
@@ -225,7 +233,7 @@ async function renderTiles() {
   for (const p of PRESETS) {
     const st = makeStage(p);
     thumbR.__current = p.id;
-    for (const fn of st.shape.animate || []) fn(1.3);
+    for (const fn of st.shape.animate || []) fn(1.3, st.camera);
     thumbR.toneMappingExposure = LIGHTING_PRESETS[lighting].exposure;
     thumbR.compile(st.scene, st.camera);
     thumbR.render(st.scene, st.camera);
@@ -250,6 +258,7 @@ function setLive(p) {
   viewR.__current = p.id;
   viewR.toneMappingExposure = LIGHTING_PRESETS[lighting].exposure;
   viewR.compile(live.scene, live.camera);
+  for (const fn of live.shape.animate || []) fn((performance.now() - t0) / 1000, live.camera);
   viewR.render(live.scene, live.camera);
 }
 
@@ -263,7 +272,7 @@ const SNIPPETS = {
   'night-windows': () => `import { nightWindows } from '@avioweave/materials/emissive';\nconst windows = nightWindows(wallMaterial, { lit: 0.45, floor: 3.2, bay: 3 });\nwindows.awNight.value = isNight ? 1 : 0;`,
   'holiday-lights': () => `import { holidayLightsGeometry, holidayLightsMaterial } from '@avioweave/materials/emissive';\nconst lights = new THREE.Points(holidayLightsGeometry({ positions, colors, phases, modes }), holidayLightsMaterial());\n// every frame: lights.material.uniforms.uTime.value = seconds;`,
   water: (p) => `import { waterMaterial } from '@avioweave/materials/effects';\nconst water = waterMaterial(${JSON.stringify(p.params)});\n// every frame: water.userData.water.awTime.value = seconds;`,
-  glint: () => `import { glintMaterial } from '@avioweave/materials/effects';\nconst sparkle = new THREE.Sprite(glintMaterial());`,
+  glint: () => `import { glintMaterial, surfaceGlints } from '@avioweave/materials/effects';\n// flecks pinned to a mesh (they turn with it), lit by a fixed world light:\nconst glints = surfaceGlints(mesh, { material: glintMaterial(), count: 300 });\n// every frame: glints.update(camera, sunDirection);   // world direction TO the sun\n// or one sparkle at a fixed spot on an object:\nmesh.add(new THREE.Sprite(glintMaterial()));`,
   'snow-cover': () => `import { snowCover } from '@avioweave/materials/effects';\nconst snow = snowCover(terrainMaterial);   // share snow.awSnow across materials\nsnow.awSnow.value = 0.9;`,
   outline: (p) => `import { outlineMaterial } from '@avioweave/materials/effects';\nscene.add(new THREE.Mesh(mesh.geometry, outlineMaterial(${JSON.stringify(p.params)})));`,
   'rim-glow': (p) => `import { rimGlowMaterial } from '@avioweave/materials/effects';\nconst shield = new THREE.Mesh(geometry, rimGlowMaterial(${JSON.stringify(p.params)}));`,
@@ -313,8 +322,8 @@ function frame() {
   if (!paused) requestAnimationFrame(frame);
   if (!live) return;
   const t = (performance.now() - t0) / 1000;
-  for (const fn of live.shape.animate || []) fn(t);
   controls.update();
+  for (const fn of live.shape.animate || []) fn(t, live.camera);
   viewR.render(live.scene, live.camera);
 }
 
@@ -331,7 +340,35 @@ window.catalog = {
   select, setLighting,
   /** pause the live view and draw one frame at time t (tests) */
   pause() { paused = true; },
-  drawAt(t) { if (!live) return; for (const fn of live.shape.animate || []) fn(t); viewR.render(live.scene, live.camera); },
+  drawAt(t) { if (!live) return; for (const fn of live.shape.animate || []) fn(t, live.camera); viewR.render(live.scene, live.camera); },
+  /** orbit the live camera around its target by deg (azimuth, like dragging the view) and redraw at time t */
+  orbit(deg, t = 1.3) {
+    if (!live) return;
+    const off = live.camera.position.clone().sub(controls.target).applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(deg));
+    live.camera.position.copy(controls.target).add(off); live.camera.lookAt(controls.target); controls.update();
+    this.drawAt(t);
+  },
+  /** turn the live object itself about world Y by deg and redraw at time t */
+  turn(deg, t = 1.3) { if (!live) return; live.shape.object.rotation.y += THREE.MathUtils.degToRad(deg); live.shape.object.updateMatrixWorld(true); this.drawAt(t); },
+  /** show or hide the glint flecks of the live view (tests measure the material's own highlight without them) */
+  showGlints(on = true) { if (live?.shape.glints) live.shape.glints.group.visible = on; },
+  /** glint state of the live view (glint preset): sun, camera, and per fleck its object-space anchor, world and
+   * screen position, world normal and strength */
+  glints() {
+    const s = live?.shape; if (!s?.glints) return null;
+    const cam = live.camera, w = view.width, h = view.height;
+    s.ball.updateMatrixWorld(true);
+    const nm = new THREE.Matrix3().getNormalMatrix(s.ball.matrixWorld);
+    const flecks = s.glints.flecks.map((f) => {
+      const world = f.sprite.getWorldPosition(new THREE.Vector3()), ndc = world.clone().project(cam);
+      return { anchor: f.position.toArray(), world: world.toArray(), normal: f.normal.clone().applyMatrix3(nm).normalize().toArray(),
+        screen: [(ndc.x + 1) / 2 * w, (1 - ndc.y) / 2 * h], strength: f.strength || 0, visible: f.sprite.visible, parentIsBall: f.sprite.parent.parent === s.ball };
+    });
+    const c = cam.getWorldPosition(new THREE.Vector3()), center = s.ball.getWorldPosition(new THREE.Vector3());
+    const project = (v) => { const p = new THREE.Vector3(...v).project(cam); return [(p.x + 1) / 2 * w, (1 - p.y) / 2 * h]; };
+    return { sun: s.sun.toArray(), sharpness: s.glints.sharpness, camera: c.toArray(), center: center.toArray(), radius: 0.8, size: [w, h], flecks,
+      ballMatrix: s.ball.matrixWorld.toArray(), centerScreen: project(center.toArray()) };
+  },
   get selected() { return selected; },
   get lighting() { return lighting; },
 };

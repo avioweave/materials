@@ -183,6 +183,29 @@ test('normalMapFromHeight: flat is straight up, slopes lean away from the rise',
   assert.ok(n[4 + 0] < 128, 'x leans negative where height rises along +x');
 });
 
+test('surfaceGlints: flecks ride on the mesh and flash toward a fixed light, not the camera', () => {
+  // a mirror fleck facing up glints only when the eye sits on the light's reflection
+  assert.equal(M.glintStrength([0, 1, 0], [0.6, 0.8, 0], [-0.6, 0.8, 0]), 1);
+  assert.ok(M.glintStrength([0, 1, 0], [0.6, 0.8, 0], [0.6, 0.8, 0]) < 1e-6);
+  assert.equal(M.glintStrength([0, 1, 0], [0, -1, 0], [0, 1, 0]), 0);
+  const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 16), new THREE.MeshStandardMaterial());
+  const g = M.surfaceGlints(mesh, { count: 400, seed: 3 });
+  assert.equal(g.group.parent, mesh);
+  for (const f of g.flecks) assert.ok(Math.abs(f.position.length() - 1.004) < 1e-3);
+  const cam = new THREE.PerspectiveCamera(); cam.position.set(0, 0, 5); cam.updateMatrixWorld();
+  const sun = new THREE.Vector3(1, 1, 1).normalize();
+  const lit = (gl) => gl.flecks.filter((f) => f.sprite.visible).map((f) => f.position.toArray().join());
+  g.update(cam, sun); const a = lit(g);
+  assert.ok(a.length > 0);
+  // the lit flecks sit near the sun's mirror point: normal ~ half vector of sun and eye
+  const H = sun.clone().add(new THREE.Vector3(0, 0, 1)).normalize();
+  for (const f of g.flecks.filter((x) => x.sprite.visible)) assert.ok(f.position.clone().normalize().dot(H) > 0.85);
+  // turning the mesh carries every fleck along (same anchors) and changes which ones flash
+  mesh.rotation.y = 0.7; mesh.updateMatrixWorld(); g.update(cam, sun);
+  assert.notDeepEqual(lit(g), a);
+  assert.deepEqual(M.surfaceGlints(new THREE.Mesh(mesh.geometry), { count: 400, seed: 3 }).flecks.map((f) => f.position.toArray()), g.flecks.map((f) => f.position.toArray()));
+});
+
 test('lighting presets apply', () => {
   const L = M.createLighting('night');
   assert.equal(L.preset, 'night');

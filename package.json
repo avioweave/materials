@@ -1,6 +1,6 @@
 {
   "name": "@avioweave/materials",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "AvioWeave Materials: shared three.js materials and shader chunks for the AvioWeave family. GLSL building blocks (hash, noise, stochastic tiling, triplanar, height blend, dither LOD fade, height fog), PBR surface presets (paint, metals, glass, rubber, plastic, fabric, wood, concrete, asphalt, brick), emissive lights (lamps, glows, instrument backlight, lit windows, holiday lights) and effects (water, glint, snow cover, outline, rim glow), each with a preset JSON and a catalog demo. Part of the AvioWeave family.",
   "type": "module",
   "main": "src/index.js",
@@ -25,6 +25,7 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "test:browser": "node test/browser-demo.mjs",
+    "test:glints": "node test/browser-glints.mjs",
     "presets": "node scripts/build-presets.mjs"
   },
   "peerDependencies": {

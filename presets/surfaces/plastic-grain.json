@@ -1,0 +1,32 @@
+{
+  "id": "plastic-grain",
+  "name": "Grained plastic",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#1d1e21",
+    "roughness": 0.82,
+    "metalness": 0,
+    "normalMap": "grain",
+    "normalScale": 0.5,
+    "repeat": [
+      4,
+      4
+    ]
+  },
+  "tags": [
+    "plastic",
+    "grain",
+    "grip",
+    "cockpit"
+  ],
+  "description": "Pebble-grain molded plastic: yoke grips, lever grips, trim wheels.",
+  "sources": [
+    "cockpit src/three/flap-control.js flap-grip",
+    "cockpit src/three/yoke.js grip (roughness 0.78, grain normal)",
+    "cockpit src/three/trim-wheel.js"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

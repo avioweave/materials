@@ -1,0 +1,24 @@
+{
+  "id": "outline",
+  "name": "Outline shell",
+  "group": "effects",
+  "factory": "outline",
+  "params": {
+    "color": "#ffd25a",
+    "width": 0.03
+  },
+  "tags": [
+    "outline",
+    "highlight",
+    "selection"
+  ],
+  "description": "An inverted-hull outline drawn as a second mesh with the same geometry.",
+  "sources": [
+    "ground-school src/lib/plane3d.js lineMat",
+    "ground-school src/lib/saucer3d.js lineMat",
+    "people src/humans.js (layer inflate)"
+  ],
+  "demo": {
+    "shape": "outlined"
+  }
+}

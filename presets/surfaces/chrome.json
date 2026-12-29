@@ -1,0 +1,28 @@
+{
+  "id": "chrome",
+  "name": "Chrome",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#d8dbe0",
+    "roughness": 0.14,
+    "metalness": 1,
+    "envMap": "studio",
+    "envMapIntensity": 4.5
+  },
+  "tags": [
+    "metal",
+    "chrome",
+    "polished"
+  ],
+  "description": "Polished chrome: handles, plunger shafts, buttons, carabiners.",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.chrome",
+    "cockpit src/three/plunger.js shaft",
+    "cockpit src/three/flap-control.js button",
+    "cockpit src/three/rudder-pedals.js brake-rod"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "cockpit-panel",
+  "name": "Cockpit panel paint",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#59616b",
+    "roughness": 0.85,
+    "metalness": 0,
+    "normalMap": "fine",
+    "normalScale": 0.3,
+    "repeat": [
+      8,
+      8
+    ],
+    "envMap": "studio",
+    "envMapIntensity": 0.4
+  },
+  "tags": [
+    "cockpit",
+    "panel",
+    "instrument",
+    "paint"
+  ],
+  "description": "The gray crinkle paint of a light-aircraft instrument panel.",
+  "sources": [
+    "ground-school src/lib/plane3d.js PANEL_GRAY 0x59616b",
+    "cockpit demo/yoke3d.js face 0x585c63 roughness 0.85"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "rim-glow",
+  "name": "Rim glow",
+  "group": "effects",
+  "factory": "rim-glow",
+  "params": {
+    "color": "#66ccff",
+    "power": 2.2,
+    "amount": 1,
+    "bands": 0.6
+  },
+  "tags": [
+    "fresnel",
+    "rim",
+    "shield",
+    "glow"
+  ],
+  "description": "An additive fresnel shell: force fields, cloaks, selection glow.",
+  "sources": [
+    "hangar src/models/doily/build.js CLOAK_FRAG / HEAT_FRAG"
+  ],
+  "demo": {
+    "shape": "shell",
+    "animated": true
+  }
+}

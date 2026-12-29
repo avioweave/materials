@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AvioWeave Materials: material and shader catalog</title>
+<meta name="description" content="Shared three.js materials and shader chunks for the AvioWeave family: paint, metals, glass, rubber, plastic, fabric, wood, concrete, asphalt, brick, lights, water and more, with code to copy.">
+<meta property="og:title" content="AvioWeave Materials">
+<meta property="og:description" content="Shared three.js materials and shader chunks for the AvioWeave family, with a catalog to browse and copy from.">
+<link rel="icon" href="brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="stylesheet" href="demo.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }</script>
+</head>
+<body>
+<header>
+  <a class="home" href="https://avioweave.github.io/" title="AvioWeave home"><img src="brand/avioweave-icon-rounded.svg" width="22" height="22" alt="AvioWeave"></a>
+  <h1>AvioWeave Materials <span id="version"></span></h1>
+  <div class="lighting" role="group" aria-label="Lighting">
+    <button type="button" data-light="day" aria-pressed="true">Day</button>
+    <button type="button" data-light="sunset" aria-pressed="false">Sunset</button>
+    <button type="button" data-light="night" aria-pressed="false">Night</button>
+  </div>
+  <a class="src" href="https://github.com/avioweave/materials">Source</a>
+</header>
+<main>
+  <section id="catalog" aria-label="Materials by group"></section>
+  <aside id="detail" aria-live="polite">
+    <canvas id="view" width="360" height="300" aria-label="Selected material, drag to turn"></canvas>
+    <h2 id="d-name">Pick a material</h2>
+    <p id="d-meta" class="meta"></p>
+    <p id="d-desc"></p>
+    <h3>Code</h3>
+    <div class="code"><pre id="d-code"></pre><button type="button" id="copy-code">Copy</button></div>
+    <h3>Preset</h3>
+    <div class="code"><pre id="d-params"></pre><button type="button" id="copy-params">Copy</button></div>
+    <h3>Found in</h3>
+    <ul id="d-sources"></ul>
+  </aside>
+</main>
+<p class="nogl" hidden>This browser can't draw 3D (no WebGL 2), so the materials can't be shown.</p>
+<footer>
+  Part of the <a href="https://avioweave.github.io/">AvioWeave</a> family.
+  See them together in <a href="https://avioweave.github.io/sim/">AvioWeave Sim</a>;
+  also <a href="https://avioweave.github.io/trees/">Trees</a>, <a href="https://avioweave.github.io/hangar/">Hangar</a>,
+  <a href="https://github.com/avioweave">all libraries</a>. Every texture here is drawn in code.
+</footer>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

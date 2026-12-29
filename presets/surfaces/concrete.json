@@ -1,0 +1,28 @@
+{
+  "id": "concrete",
+  "name": "Concrete",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "maps": "concrete",
+    "color": "#ffffff",
+    "roughness": 1,
+    "metalness": 0,
+    "normalScale": 0.5,
+    "stochastic": 4
+  },
+  "tags": [
+    "concrete",
+    "pavement",
+    "apron",
+    "ground"
+  ],
+  "description": "Pale broom-finish concrete with mottle and pores; no-repeat tiling for big slabs.",
+  "sources": [
+    "sim web/js/bridges.js deck 0xa7a39a",
+    "cockpit demo/scene3d.js apron 0x8d8c86"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

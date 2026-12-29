@@ -1,0 +1,26 @@
+{
+  "id": "gold",
+  "name": "Polished gold",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#d9a632",
+    "roughness": 0.36,
+    "metalness": 0.78,
+    "envMap": "sky",
+    "envMapIntensity": 1
+  },
+  "tags": [
+    "metal",
+    "gold",
+    "outdoor"
+  ],
+  "description": "Gold leaf / gold paint that reads as gold outdoors without a scene environment.",
+  "sources": [
+    "sim web/js/models/gold-toilet.js (metalness 0.78, roughness 0.36, sky env)",
+    "sim web/js/santa.js gold 0xd9a632"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

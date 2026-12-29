@@ -1,0 +1,31 @@
+{
+  "id": "rubber",
+  "name": "Rubber",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#161616",
+    "roughness": 0.92,
+    "metalness": 0,
+    "normalMap": "fine",
+    "normalScale": 0.3,
+    "repeat": [
+      6,
+      6
+    ]
+  },
+  "tags": [
+    "rubber",
+    "tire",
+    "boot"
+  ],
+  "description": "Tires, de-ice boots, control boots, treads.",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.rubber",
+    "cockpit src/three/yoke.js boot 0x161616 roughness 0.92",
+    "cockpit src/three/rudder-pedals.js pedal-tread"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

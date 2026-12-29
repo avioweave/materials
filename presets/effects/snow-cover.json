@@ -1,0 +1,28 @@
+{
+  "id": "snow-cover",
+  "name": "Snow cover",
+  "group": "effects",
+  "factory": "snow-cover",
+  "params": {
+    "base": {
+      "color": "#4f7d3a",
+      "roughness": 1,
+      "metalness": 0
+    },
+    "amount": 0.9
+  },
+  "tags": [
+    "snow",
+    "winter",
+    "weather",
+    "terrain"
+  ],
+  "description": "Whitens up-facing surfaces of any lit material, one amount for the scene.",
+  "sources": [
+    "sim web/js/weather.js patchSnowMaterial",
+    "trees src/render.js (snow tint)"
+  ],
+  "demo": {
+    "shape": "knot"
+  }
+}

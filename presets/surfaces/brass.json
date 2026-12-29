@@ -1,0 +1,25 @@
+{
+  "id": "brass",
+  "name": "Brass",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#c9a13b",
+    "roughness": 0.35,
+    "metalness": 0.9,
+    "envMap": "sky",
+    "envMapIntensity": 1.2
+  },
+  "tags": [
+    "metal",
+    "brass",
+    "outdoor"
+  ],
+  "description": "Brass fittings, bells, steamboat trim.",
+  "sources": [
+    "sim web/js/boats/steamboat.js brass 0xc9a13b"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

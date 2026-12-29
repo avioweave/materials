@@ -1,0 +1,34 @@
+{
+  "id": "glass-canopy",
+  "name": "Canopy glass",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#b8d4ea",
+    "roughness": 0.05,
+    "metalness": 0.1,
+    "transparent": true,
+    "opacity": 0.2,
+    "depthWrite": false,
+    "side": "double",
+    "envMap": "studio",
+    "envMapIntensity": 1
+  },
+  "tags": [
+    "glass",
+    "canopy",
+    "window",
+    "transparent"
+  ],
+  "description": "Clear canopy and window glass, seen through from both sides. Raise opacity at lower levels of detail.",
+  "sources": [
+    "hangar src/models/needle/detailed.js glass",
+    "hangar src/models/whorl/build.js glass",
+    "hangar src/models/spindle/build.js glass",
+    "hangar src/models/doily/build.js glass",
+    "hangar src/models/darner/build.js glass"
+  ],
+  "demo": {
+    "shape": "glass"
+  }
+}

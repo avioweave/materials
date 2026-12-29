@@ -1,0 +1,31 @@
+{
+  "id": "stochastic-tiling",
+  "name": "Stochastic tiling",
+  "group": "core",
+  "factory": "surface",
+  "params": {
+    "maps": "brick",
+    "color": "#ffffff",
+    "roughness": 1,
+    "metalness": 0,
+    "repeat": [
+      3,
+      3
+    ],
+    "stochastic": 3,
+    "normalScale": 0.6
+  },
+  "tags": [
+    "tiling",
+    "no-repeat",
+    "hex",
+    "core"
+  ],
+  "description": "The stochasticTiling patch on a repeating map: no visible repeat pattern (shown on brick to make the effect obvious; meant for asphalt, grass, gravel).",
+  "sources": [
+    "(private, in progress) avioweave-surfaces shaders/hex-tiling.glsl.js"
+  ],
+  "demo": {
+    "shape": "plane"
+  }
+}

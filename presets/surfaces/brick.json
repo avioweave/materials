@@ -1,0 +1,27 @@
+{
+  "id": "brick",
+  "name": "Brick",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "maps": "brick",
+    "color": "#ffffff",
+    "roughness": 1,
+    "metalness": 0,
+    "normalScale": 0.8
+  },
+  "tags": [
+    "brick",
+    "masonry",
+    "wall",
+    "building"
+  ],
+  "description": "Red brick in running bond with recessed mortar, each brick its own shade.",
+  "sources": [
+    "sim web/js/features.js (building walls)",
+    "(private) avioweave-buildings textures.js brick layer"
+  ],
+  "demo": {
+    "shape": "box"
+  }
+}

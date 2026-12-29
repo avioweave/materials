@@ -1,0 +1,34 @@
+{
+  "id": "fabric",
+  "name": "Fabric",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#3f444c",
+    "roughness": 0.85,
+    "metalness": 0,
+    "sheen": 1,
+    "sheenRoughness": 0.5,
+    "sheenColor": "#8c8c8c",
+    "normalMap": "weave",
+    "normalScale": 0.4,
+    "repeat": [
+      8,
+      8
+    ]
+  },
+  "tags": [
+    "fabric",
+    "cloth",
+    "seat",
+    "webbing"
+  ],
+  "description": "Woven cloth: seats, webbing, harnesses, padding, with a soft sheen.",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.fabric + cloth sheen",
+    "hangar src/models/skein/textures.js nomexTile (weave)"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

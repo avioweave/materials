@@ -1,0 +1,30 @@
+{
+  "id": "marking-white",
+  "name": "Runway / road paint (white)",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#e8e8e8",
+    "roughness": 0.6,
+    "metalness": 0,
+    "polygonOffset": true,
+    "polygonOffsetFactor": -2,
+    "polygonOffsetUnits": -4
+  },
+  "tags": [
+    "marking",
+    "runway",
+    "road",
+    "paint",
+    "decal"
+  ],
+  "description": "Pavement marking paint, pulled forward with polygonOffset so it never z-fights the pavement.",
+  "sources": [
+    "ground-school src/lib/plane3d.js dash 0xe8e8e8",
+    "instrument-panel demo/world.js dash",
+    "sim web/js/roads.js (polygonOffset markings)"
+  ],
+  "demo": {
+    "shape": "plane"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "plastic-gloss-knob",
+  "name": "Gloss knob",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#c8202a",
+    "roughness": 0.42,
+    "metalness": 0,
+    "clearcoat": 0.35,
+    "clearcoatRoughness": 0.4,
+    "envMap": "studio",
+    "envMapIntensity": 0.8
+  },
+  "tags": [
+    "plastic",
+    "knob",
+    "clearcoat",
+    "cockpit"
+  ],
+  "description": "Glossy colored control knobs (mixture red, throttle black, prop blue).",
+  "sources": [
+    "cockpit src/three/plunger.js plunger-knob",
+    "cockpit src/three/flap-control.js flap knob"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

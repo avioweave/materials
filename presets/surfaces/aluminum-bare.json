@@ -1,0 +1,33 @@
+{
+  "id": "aluminum-bare",
+  "name": "Bare aluminum",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#c4c8cc",
+    "roughness": 0.38,
+    "metalness": 0.9,
+    "normalMap": "brushed",
+    "normalScale": 0.15,
+    "repeat": [
+      4,
+      4
+    ],
+    "envMap": "studio",
+    "envMapIntensity": 3.6
+  },
+  "tags": [
+    "metal",
+    "aluminum",
+    "anodized",
+    "tube"
+  ],
+  "description": "Bare or clear-anodized aluminum tube and sheet (color carries any anodizing tint).",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.aluminum",
+    "cockpit src/three/rudder-pedals.js pedal-tube"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

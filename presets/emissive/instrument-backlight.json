@@ -1,0 +1,24 @@
+{
+  "id": "instrument-backlight",
+  "name": "Instrument backlight",
+  "group": "emissive",
+  "factory": "instrument-face",
+  "params": {
+    "color": "#ffe2a8",
+    "intensity": 1
+  },
+  "tags": [
+    "cockpit",
+    "instrument",
+    "backlight",
+    "night"
+  ],
+  "description": "Panel lights: bright markings glow, the dark face stays dark. Drive awBacklight from the dimmer.",
+  "sources": [
+    "hangar src/models/needle/textures.js panelFaceTexture glow",
+    "cockpit src/three/trim-wheel.js pointer emissive"
+  ],
+  "demo": {
+    "shape": "disc"
+  }
+}

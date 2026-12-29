@@ -1,0 +1,24 @@
+{
+  "id": "paint-matte",
+  "name": "Matte paint",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#4a5a3a",
+    "roughness": 0.8,
+    "metalness": 0,
+    "envMap": "studio",
+    "envMapIntensity": 0.5
+  },
+  "tags": [
+    "paint",
+    "matte"
+  ],
+  "description": "Flat paint without a clear coat (military, primer, interior parts).",
+  "sources": [
+    "hangar src/common/surface-detail.js FINISHES.matte"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

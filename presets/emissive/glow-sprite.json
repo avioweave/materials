@@ -1,0 +1,26 @@
+{
+  "id": "glow-sprite",
+  "name": "Glow sprite",
+  "group": "emissive",
+  "factory": "glow-sprite",
+  "params": {
+    "color": "warm",
+    "kind": "soft",
+    "size": 1
+  },
+  "tags": [
+    "light",
+    "glow",
+    "sprite",
+    "halo"
+  ],
+  "description": "An additive halo sprite round a light (shown here as one sprite).",
+  "sources": [
+    "hangar src/models/needle/textures.js glowSprite",
+    "sim web/js/models/holiday-star.js",
+    "sim web/js/santa.js"
+  ],
+  "demo": {
+    "shape": "sprite"
+  }
+}

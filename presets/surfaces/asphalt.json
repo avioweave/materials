@@ -1,0 +1,29 @@
+{
+  "id": "asphalt",
+  "name": "Asphalt",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "maps": "asphalt",
+    "color": "#ffffff",
+    "roughness": 1,
+    "metalness": 0,
+    "normalScale": 0.5,
+    "stochastic": 4
+  },
+  "tags": [
+    "asphalt",
+    "road",
+    "runway",
+    "ground"
+  ],
+  "description": "Dark asphalt with light aggregate; no-repeat tiling for roads and runways.",
+  "sources": [
+    "ground-school src/lib/plane3d.js runway 0x4a4e54",
+    "instrument-panel demo/world.js runway 0x3a3d40",
+    "cockpit demo/scene3d.js runwayTexture"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

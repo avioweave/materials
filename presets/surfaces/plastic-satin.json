@@ -1,0 +1,26 @@
+{
+  "id": "plastic-satin",
+  "name": "Satin plastic",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#2c2e31",
+    "roughness": 0.55,
+    "metalness": 0,
+    "envMap": "studio",
+    "envMapIntensity": 0.6
+  },
+  "tags": [
+    "plastic",
+    "molded",
+    "knob"
+  ],
+  "description": "Molded satin plastic: rocker switches, hubs, HDPE tanks.",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.plastic",
+    "cockpit src/three/yoke.js rocker / hub"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

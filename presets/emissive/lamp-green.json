@@ -1,0 +1,24 @@
+{
+  "id": "lamp-green",
+  "name": "Lamp (nav green)",
+  "group": "emissive",
+  "factory": "lamp",
+  "params": {
+    "color": "navGreen",
+    "intensity": 1
+  },
+  "tags": [
+    "light",
+    "lamp",
+    "navigation",
+    "aircraft"
+  ],
+  "description": "Right-wingtip navigation green.",
+  "sources": [
+    "sim web/js/models/plane-v2.js nav lights",
+    "hangar (nav lights)"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "dither-fade",
+  "name": "Dither LOD fade",
+  "group": "core",
+  "factory": "dither-fade",
+  "params": {
+    "base": {
+      "color": "#0589f6",
+      "roughness": 0.5,
+      "metalness": 0
+    },
+    "fadeOut": 0.5
+  },
+  "tags": [
+    "lod",
+    "dither",
+    "crossfade",
+    "core"
+  ],
+  "description": "The ditherFade patch at 50 %: screen-door cross-fade between levels of detail, no sorting.",
+  "sources": [
+    "trees src/render.js DITHER_GLSL",
+    "trees src/impostor.js"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

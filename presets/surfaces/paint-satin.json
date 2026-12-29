@@ -1,0 +1,28 @@
+{
+  "id": "paint-satin",
+  "name": "Satin paint",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#2b5576",
+    "roughness": 0.45,
+    "metalness": 0,
+    "clearcoat": 0.21,
+    "clearcoatRoughness": 0.06,
+    "envMap": "studio",
+    "envMapIntensity": 0.5
+  },
+  "tags": [
+    "paint",
+    "aircraft",
+    "livery"
+  ],
+  "description": "Satin paint: softer highlight than gloss, a thin clear coat.",
+  "sources": [
+    "hangar src/common/surface-detail.js FINISHES.satin",
+    "liveries src/material.js LIVERY_FINISH (roughness 0.45)"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

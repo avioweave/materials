@@ -1,0 +1,26 @@
+{
+  "id": "steel",
+  "name": "Machined steel",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#9a9ea3",
+    "roughness": 0.32,
+    "metalness": 0.9,
+    "envMap": "studio",
+    "envMapIntensity": 4
+  },
+  "tags": [
+    "metal",
+    "steel",
+    "hardware"
+  ],
+  "description": "Machined steel: rotor heads, hinges, buckles, screws.",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.steel",
+    "cockpit src/three/yoke.js screw 0x9a9ea3"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

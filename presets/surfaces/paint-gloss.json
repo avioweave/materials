@@ -1,0 +1,29 @@
+{
+  "id": "paint-gloss",
+  "name": "Gloss paint",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#f2f2ee",
+    "roughness": 0.24,
+    "metalness": 0,
+    "clearcoat": 0.6,
+    "clearcoatRoughness": 0.06,
+    "envMap": "studio",
+    "envMapIntensity": 0.5
+  },
+  "tags": [
+    "paint",
+    "aircraft",
+    "livery",
+    "clearcoat"
+  ],
+  "description": "Well-kept, waxed aircraft paint under a clear coat. Set color to the livery color.",
+  "sources": [
+    "hangar src/common/surface-detail.js FINISHES.gloss + CLEARCOAT",
+    "liveries src/material.js LIVERY_FINISH (satin variant)"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

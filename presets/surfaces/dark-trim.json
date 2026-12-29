@@ -1,0 +1,28 @@
+{
+  "id": "dark-trim",
+  "name": "Dark trim",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#141518",
+    "roughness": 0.6,
+    "metalness": 0.1,
+    "envMap": "studio",
+    "envMapIntensity": 0.6
+  },
+  "tags": [
+    "cockpit",
+    "trim",
+    "glareshield",
+    "interior"
+  ],
+  "description": "Near-black trim: glareshields, bezels, consoles, seat frames.",
+  "sources": [
+    "cockpit demo/yoke3d.js dark 0x141518",
+    "liveries demo/preview.js dark #2a2f36",
+    "hangar src/models/spindle/build.js dark 0x2a2d31"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "holiday-lights",
+  "name": "Holiday lights",
+  "group": "emissive",
+  "factory": "holiday-lights",
+  "params": {
+    "scale": 600,
+    "night": 1,
+    "mode": 1
+  },
+  "tags": [
+    "holiday",
+    "lights",
+    "twinkle",
+    "points"
+  ],
+  "description": "Strings of colored bulbs, steady / twinkle / chase, in one draw.",
+  "sources": [
+    "trees src/lights.js HolidayLights",
+    "sim web/js/trees/lights.js"
+  ],
+  "demo": {
+    "shape": "spiral",
+    "animated": true
+  }
+}

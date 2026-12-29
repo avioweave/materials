@@ -1,0 +1,30 @@
+{
+  "id": "water",
+  "name": "Water",
+  "group": "effects",
+  "factory": "water",
+  "params": {
+    "color": "#2f5f74",
+    "roughness": 0.08,
+    "opacity": 0.9,
+    "ripple": 0.35,
+    "rippleScale": 0.35
+  },
+  "tags": [
+    "water",
+    "river",
+    "lake",
+    "ripples"
+  ],
+  "description": "Glossy dark water with drifting ripples (horizontal surfaces).",
+  "sources": [
+    "sim web/js/features.js water 0x2f5f74",
+    "sim web/js/vehicles.js river 0x31607a",
+    "sim web/js/boats/steamboat.js water",
+    "cockpit demo/scene3d.js water 0x2f5d8c"
+  ],
+  "demo": {
+    "shape": "plane",
+    "animated": true
+  }
+}

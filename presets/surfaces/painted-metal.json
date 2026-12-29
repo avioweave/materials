@@ -1,0 +1,35 @@
+{
+  "id": "painted-metal",
+  "name": "Painted metal",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#6d7a84",
+    "roughness": 0.4,
+    "metalness": 0,
+    "normalMap": "fine",
+    "normalScale": 0.25,
+    "repeat": [
+      6,
+      6
+    ],
+    "clearcoat": 0.3,
+    "clearcoatRoughness": 0.4,
+    "envMap": "studio",
+    "envMapIntensity": 0.8
+  },
+  "tags": [
+    "paint",
+    "metal",
+    "cockpit",
+    "parts"
+  ],
+  "description": "Painted steel parts: pedals, levers, control columns, brackets. A fine orange-peel texture.",
+  "sources": [
+    "cockpit src/three/yoke.js (painted column)",
+    "cockpit src/three/rudder-pedals.js pedal-plate"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

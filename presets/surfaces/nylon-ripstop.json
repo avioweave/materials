@@ -1,0 +1,35 @@
+{
+  "id": "nylon-ripstop",
+  "name": "Ripstop nylon",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#d23b3b",
+    "roughness": 0.55,
+    "metalness": 0,
+    "sheen": 0.8,
+    "sheenRoughness": 0.4,
+    "sheenColor": "#ffffff",
+    "normalMap": "weave",
+    "normalScale": 0.25,
+    "repeat": [
+      24,
+      24
+    ]
+  },
+  "tags": [
+    "fabric",
+    "nylon",
+    "canopy",
+    "balloon",
+    "paraglider"
+  ],
+  "description": "Satin ripstop nylon: paraglider wings, balloon envelopes, kites.",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.nylon",
+    "hangar src/models/skein/textures.js fabricTile"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

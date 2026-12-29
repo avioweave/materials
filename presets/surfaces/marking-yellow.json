@@ -1,0 +1,29 @@
+{
+  "id": "marking-yellow",
+  "name": "Taxiway / road paint (yellow)",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#e8b200",
+    "roughness": 0.6,
+    "metalness": 0,
+    "polygonOffset": true,
+    "polygonOffsetFactor": -2,
+    "polygonOffsetUnits": -4
+  },
+  "tags": [
+    "marking",
+    "taxiway",
+    "road",
+    "paint",
+    "decal"
+  ],
+  "description": "Yellow taxiway and center-line paint (FAA yellow), polygonOffset like the white.",
+  "sources": [
+    "sim web/js/roads.js (center lines)",
+    "(private) avioweave-decals catalog paint / thermoplastic"
+  ],
+  "demo": {
+    "shape": "plane"
+  }
+}

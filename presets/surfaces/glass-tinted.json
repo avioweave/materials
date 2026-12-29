@@ -1,0 +1,28 @@
+{
+  "id": "glass-tinted",
+  "name": "Tinted glass (opaque)",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#172636",
+    "roughness": 0.05,
+    "metalness": 0.2,
+    "envMap": "studio",
+    "envMapIntensity": 1.2
+  },
+  "tags": [
+    "glass",
+    "canopy",
+    "lod",
+    "opaque"
+  ],
+  "description": "An opaque dark-tinted glass for far levels of detail and simple models: reads as glass, needs no sorting.",
+  "sources": [
+    "hangar src/models/spindle/build.js (glassOpacity 1 at medium / low)",
+    "liveries demo/preview.js glass #1d3346",
+    "cockpit demo/yoke3d.js glass 0x0a0c10"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

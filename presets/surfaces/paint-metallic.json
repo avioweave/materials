@@ -1,0 +1,27 @@
+{
+  "id": "paint-metallic",
+  "name": "Metallic paint",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#b9bec6",
+    "roughness": 0.32,
+    "metalness": 0.65,
+    "clearcoat": 0.6,
+    "clearcoatRoughness": 0.06,
+    "envMap": "studio",
+    "envMapIntensity": 1.5
+  },
+  "tags": [
+    "paint",
+    "metallic",
+    "clearcoat"
+  ],
+  "description": "Metallic flake paint under a clear coat (silver, gold, candy colors).",
+  "sources": [
+    "hangar src/common/surface-detail.js FINISHES.metallic"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

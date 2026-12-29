@@ -1,0 +1,26 @@
+{
+  "id": "light-pool",
+  "name": "Light pool",
+  "group": "emissive",
+  "factory": "light-pool",
+  "params": {
+    "color": "landing",
+    "opacity": 0.6
+  },
+  "tags": [
+    "light",
+    "pool",
+    "floor",
+    "additive"
+  ],
+  "description": "A soft pool of light on the floor under a lamp.",
+  "sources": [
+    "yoke demo/scene3d.js pool",
+    "throttle-quadrant demo/scene3d.js pool",
+    "switch-panel demo/scene3d.js pool",
+    "sim web/js/gas.js pool"
+  ],
+  "demo": {
+    "shape": "pool"
+  }
+}

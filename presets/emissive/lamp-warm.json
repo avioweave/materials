@@ -1,0 +1,24 @@
+{
+  "id": "lamp-warm",
+  "name": "Lamp (warm)",
+  "group": "emissive",
+  "factory": "lamp",
+  "params": {
+    "color": "warm",
+    "intensity": 1.2
+  },
+  "tags": [
+    "light",
+    "lamp",
+    "lens",
+    "night"
+  ],
+  "description": "A lit incandescent lens: unlit, not tone mapped, above 1 for bloom.",
+  "sources": [
+    "sim web/js/santa.js lamp 0xffd890",
+    "sim web/js/models/santa-v2.js lamp"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

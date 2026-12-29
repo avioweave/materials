@@ -1,0 +1,24 @@
+{
+  "id": "glint",
+  "name": "Glint",
+  "group": "effects",
+  "factory": "glint",
+  "params": {
+    "color": "#ffffff",
+    "opacity": 1,
+    "size": 1
+  },
+  "tags": [
+    "sparkle",
+    "glint",
+    "sprite"
+  ],
+  "description": "A four-point sparkle sprite for metal, water and snow.",
+  "sources": [
+    "sim web/js/models/gold-toilet.js glintTexture"
+  ],
+  "demo": {
+    "shape": "sprite",
+    "animated": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "carbon-fiber",
+  "name": "Carbon fiber",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#1a1c1f",
+    "roughness": 0.3,
+    "metalness": 0,
+    "clearcoat": 0.8,
+    "clearcoatRoughness": 0.08,
+    "normalMap": "weave",
+    "normalScale": 0.35,
+    "repeat": [
+      16,
+      16
+    ],
+    "envMap": "studio",
+    "envMapIntensity": 0.8
+  },
+  "tags": [
+    "composite",
+    "carbon",
+    "clearcoat"
+  ],
+  "description": "Carbon fiber weave under resin (props, spars, paramotor frames).",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.carbon"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

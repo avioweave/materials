@@ -1,0 +1,30 @@
+{
+  "id": "height-fog",
+  "name": "Height fog",
+  "group": "core",
+  "factory": "height-fog",
+  "params": {
+    "base": {
+      "color": "#d8d2c6",
+      "roughness": 0.9,
+      "metalness": 0
+    },
+    "density": 1.4,
+    "floorY": 0,
+    "scaleHeight": 0.6,
+    "color": "#eef1f6"
+  },
+  "tags": [
+    "fog",
+    "haze",
+    "aerial-perspective",
+    "core"
+  ],
+  "description": "The heightFog patch: thick near the ground, thinning with height (exaggerated scale for the tile).",
+  "sources": [
+    "sim web/js/weather.js (global fog chunks)"
+  ],
+  "demo": {
+    "shape": "columns"
+  }
+}

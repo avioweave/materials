@@ -1,0 +1,26 @@
+{
+  "id": "glow-points",
+  "name": "Glow points",
+  "group": "emissive",
+  "factory": "glow-points",
+  "params": {
+    "color": "#ffd8a0",
+    "kind": "lamp",
+    "size": 0.5
+  },
+  "tags": [
+    "light",
+    "glow",
+    "points",
+    "instanced"
+  ],
+  "description": "Many lights in one draw: street lamps, runway edges, parade bulbs.",
+  "sources": [
+    "sim web/js/objects.js KIT.mat.glow",
+    "sim web/js/models/plane-v2.js glowPoints",
+    "sim web/js/models/parade-floats.js"
+  ],
+  "demo": {
+    "shape": "points"
+  }
+}

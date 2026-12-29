@@ -1,0 +1,25 @@
+{
+  "id": "lamp-red",
+  "name": "Lamp (red)",
+  "group": "emissive",
+  "factory": "lamp",
+  "params": {
+    "color": "red",
+    "intensity": 1
+  },
+  "tags": [
+    "light",
+    "lamp",
+    "signal",
+    "beacon"
+  ],
+  "description": "Signal, brake, beacon and tail-light red.",
+  "sources": [
+    "sim web/js/objects.js red 0xff2a1a",
+    "rudder-pedals demo/scene3d.js brake ring 0xff2a1a",
+    "sim web/js/models/parade-floats.js lampR"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

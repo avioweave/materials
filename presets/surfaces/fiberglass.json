@@ -1,0 +1,27 @@
+{
+  "id": "fiberglass",
+  "name": "Fiberglass gel coat",
+  "group": "surfaces",
+  "factory": "surface",
+  "params": {
+    "color": "#f0ece2",
+    "roughness": 0.3,
+    "metalness": 0,
+    "clearcoat": 0.5,
+    "clearcoatRoughness": 0.1,
+    "envMap": "studio",
+    "envMapIntensity": 0.6
+  },
+  "tags": [
+    "composite",
+    "fiberglass",
+    "gelcoat"
+  ],
+  "description": "Gel-coated fiberglass: pods, fairings, wheel pants, boat hulls.",
+  "sources": [
+    "hangar src/common/surface-detail.js PART_FINISH.fiberglass"
+  ],
+  "demo": {
+    "shape": "sphere"
+  }
+}

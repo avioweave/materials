@@ -2,6 +2,9 @@
 
 # AvioWeave Materials
 
+<img src="icon.svg" width="72" height="72" alt="icon" align="right">
+
+
 Shared three.js materials and shader chunks for the AvioWeave family: GLSL building blocks, PBR surface presets,
 lights and glows, and a few effects, each with a preset JSON and a tile in the catalog. Everything here was pulled out
 of the family repos after an [audit](docs/AUDIT.md) of every material in them, and only where two repos already

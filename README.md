@@ -89,6 +89,8 @@ environments). Shared textures are cached; `disposeSharedTextures()` frees them.
   visual difference.
 - [CONTRIBUTING.md](CONTRIBUTING.md): when something is useful enough to share (used in 2+ repos or generic, no globals,
   a preset, a demo tile and a test) and the shader rules.
+- [docs/CREDITS.md](docs/CREDITS.md): what's vendored (three.js), what's not (no downloaded textures — everything is
+  drawn in code), and the research sources behind the GLSL techniques.
 
 ## Tests
 
